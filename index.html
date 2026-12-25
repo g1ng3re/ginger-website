@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Mortgages by day. Building KOJO, modelling, and writing Thought Through.">
+<meta property="og:title" content="Franklyn Ginger">
+<meta property="og:description" content="Mortgages by day. Building KOJO, modelling, and writing Thought Through.">
+<meta property="og:image" content="https://franklynginger.com/img/chair-smile.jpg">
+<title>Franklyn Ginger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one chatty column. A big hello, a story with the work tucked in as coloured tags,
+   a photo stack you flick through, then how to reach me. */
+:root {
+  --bg: #FBFAF7;
+  --fg: #151515;
+  --muted: #6A6862;
+  --card: #FFFFFF;
+  --line: #E6E3DC;
+  --cobalt: #2F5BFF;
+  --tomato: #FF5A36;
+  --sun: #FFD23F;
+  --mint: #2FCB8A;
+  --tag-ink: #FFFFFF;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --mono: "DM Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0E0E0E; --fg: #F3F2EE; --muted: #9A978F; --card: #1A1A19; --line: #2C2B29; --cobalt: #5C7DFF; --tomato: #FF6E4D; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0E0E0E; --fg: #F3F2EE; --muted: #9A978F; --card: #1A1A19; --line: #2C2B29; --cobalt: #5C7DFF; --tomato: #FF6E4D; color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--display); font-size: 18px; line-height: 1.6; }
+/* Stops a thrown photo stretching the page sideways on a phone */
+html { overflow-x: hidden; overflow-x: clip; }
+body { overflow-x: clip; }
+main { max-width: 640px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 56px 48px; text-align: center; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 6px; }
+em { font-family: var(--serif); font-style: italic; font-size: 1.12em; font-weight: 400; letter-spacing: .005em; }
+.ph { border-bottom: 2px dashed var(--muted); color: var(--muted); font-style: normal; }
+
+
+h1 { font-size: clamp(40px, 8.4vw, 66px); line-height: 1.02; font-weight: 700; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+h1 .swap { display: inline-block; position: relative; color: var(--tomato); }
+h1 .swap svg { position: absolute; left: -2%; right: -2%; bottom: -.12em; width: 104%; height: .32em; overflow: visible; }
+h1 .swap path { fill: none; stroke: var(--sun); stroke-width: 7; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  h1 .swap path { stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw .9s .5s cubic-bezier(.3,.8,.3,1) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .rot { display: inline-block; animation: pop .45s cubic-bezier(.3,1.8,.5,1); }
+  @keyframes pop { from { transform: translateY(.3em) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+
+/* Latest essay */
+.essay { display: block; margin: 30px 0 0; padding: 18px 18px 16px; text-align: left; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(0,0,0,.25); transition: transform .25s cubic-bezier(.3,1.8,.5,1); }
+.essay:hover { transform: translateY(-2px) rotate(-.6deg); }
+.essay small { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+.essay-t { display: block; margin: 8px 0 4px; font-size: clamp(27px, 5.6vw, 36px); line-height: 1.08; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
+.essay-s { display: block; font-size: 17px; line-height: 1.45; color: var(--muted); }
+.essay-f { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; color: var(--muted); }
+.essay-f b { color: var(--fg); font-weight: 600; }
+.go { flex: none; font-size: 14px; font-weight: 600; background: var(--sun); color: #151515; border-radius: 999px; padding: 7px 14px; box-shadow: 0 3px 0 #C9A21E; }
+
+/* Socials, grouped */
+.links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 22px 0 34px; }
+.socials { display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px 6px 6px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
+.socials .name { margin-left: 6px; font-family: var(--mono); font-size: 13.5px; text-decoration: none; }
+.soc { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 12px; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); transition: transform .25s cubic-bezier(.3,1.8,.5,1); }
+.socials .soc:first-child { border-radius: 19px 12px 12px 19px; }
+.soc svg { width: 20px; height: 20px; }
+.soc:hover { transform: translateY(-2px) rotate(-5deg); }
+.socs { display: flex; gap: 6px; flex: none; }
+@media (max-width: 350px) { .socials { padding-right: 12px; gap: 5px; } .socials .soc { width: 34px; height: 34px; } .socials .name { font-size: 12.5px; margin-left: 4px; } }
+.ico { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; color: #fff; flex: none; }
+.ico svg { width: 12px; height: 12px; }
+
+/* Story */
+.story { font-size: 19px; line-height: 1.75; color: var(--muted); max-width: 30em; margin: 0 auto; text-wrap: pretty; }
+.story b { color: var(--fg); font-weight: 600; }
+.tag { display: inline-flex; align-items: center; gap: 5px; vertical-align: 1px; padding: 0 9px 0 4px; height: 26px; border-radius: 8px; font-size: 15px; font-weight: 600; color: var(--tag-ink); text-decoration: none; line-height: 1; white-space: nowrap; transition: transform .25s cubic-bezier(.3,1.8,.5,1); }
+.tag:hover { transform: rotate(-3deg) scale(1.06); }
+.tag .ico { width: 18px; height: 18px; background: rgba(255,255,255,.22); border-radius: 5px; }
+.t-pcs { background: var(--cobalt); }
+.t-model { background: var(--tomato); }
+.t-kojo { background: var(--fg); color: var(--bg); vertical-align: 4px; }
+.t-essay { background: var(--mint); color: #151515; }
+.t-kojo .ico { background: var(--bg); color: var(--fg); font-size: 10px; font-weight: 800; }
+
+/* Photo stack */
+.stack-card { margin: 44px auto 0; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 16px; text-align: left; box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(0,0,0,.25); }
+.stack { position: relative; aspect-ratio: 4 / 4.4; border-radius: 14px; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.stack figure { position: absolute; inset: 0; margin: 0; border-radius: 14px; overflow: hidden; background: var(--line); transition: transform .5s cubic-bezier(.3,1.3,.5,1), opacity .35s; box-shadow: 0 8px 22px -12px rgba(0,0,0,.45); }
+.stack figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; pointer-events: none; }
+.stack figure[data-d="0"] { z-index: 5; transform: rotate(0deg); }
+.stack figure[data-d="1"] { z-index: 4; transform: rotate(3.5deg) translate(6px, -4px) scale(.97); }
+.stack figure[data-d="2"] { z-index: 3; transform: rotate(-4deg) translate(-8px, -6px) scale(.94); }
+.stack figure[data-d="3"], .stack figure[data-d="4"] { z-index: 2; transform: rotate(1deg) scale(.9); opacity: 0; }
+.stack figure.fling { transform: translateX(115%) rotate(18deg) !important; opacity: 0; z-index: 6; }
+@media (prefers-reduced-motion: reduce) { .stack figure { transition: none; } }
+.stack-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 4px 2px; }
+.cap { font-size: 15px; color: var(--muted); min-width: 0; }
+.cap b { color: var(--fg); font-weight: 600; }
+.next { flex: none; font: inherit; font-size: 14px; font-weight: 600; background: var(--sun); color: #151515; border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; box-shadow: 0 3px 0 #C9A21E; transition: transform .15s; }
+.next:active { transform: translateY(2px); box-shadow: 0 1px 0 #C9A21E; }
+
+/* Work-with-me list */
+.list { margin-top: 18px; border-top: 1px solid var(--line); text-align: left; }
+.list-head { font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; color: var(--muted); padding: 14px 4px 6px; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-top: 1px solid var(--line); text-decoration: none; transition: background .2s, padding .25s; border-radius: 10px; }
+.row:first-of-type { border-top: 0; }
+a.row:hover { background: color-mix(in srgb, var(--sun) 22%, transparent); padding-left: 10px; }
+.row .ico { width: 26px; height: 26px; border-radius: 8px; }
+.row .ico svg { width: 14px; height: 14px; }
+.row-text { font-family: var(--mono); font-size: 13.5px; min-width: 0; }
+.row-text b { font-weight: 500; color: var(--fg); }
+.row-text span { color: var(--muted); }
+.row .arrow { margin-left: auto; color: var(--muted); font-family: var(--mono); }
+
+/* Say hi */
+.hi { margin-top: 56px; }
+.hi h2 { font-size: clamp(30px, 6vw, 44px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 18px; font-weight: 700; }
+.contacts { display: grid; gap: 10px; text-align: left; }
+.contact { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 12px 12px 16px; }
+.contact > div { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.contact small { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+.contact p { margin: 0; font-weight: 600; }
+@media (max-width: 374px) { .contact p { font-size: clamp(14px, 4.6vw, 17px); } }
+@media (max-width: 350px) { .contact p { font-size: 13.8px; } .contact-soc .socs { gap: 4px; } .contact-soc .soc { width: 32px; height: 32px; } }
+.copy-btn { flex: none; font: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.copy-btn:hover { border-color: var(--fg); }
+
+footer { margin-top: 28px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<main>
+  <h1>Hey, I'm Ginger.<br>I <span class="rot" id="rot">make clothes</span>,<br>and I <span class="swap">love it<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q50 4 100 11 T197 8"/></svg></span>.</h1>
+
+  <a class="essay" id="essay" href="https://franklynginger.substack.com/p/5-things-i-have-learnt-in-22-years" target="_blank" rel="noopener">
+    <small>Latest on Substack</small>
+    <span class="essay-t" id="essay-t">5 Things I Have Learnt in 22 Years</span>
+    <span class="essay-s" id="essay-s">Three months late. Still true.</span>
+    <span class="essay-f"><span><b>Thought Through.</b> For people who think about everything twice.</span><span class="go">Read ↗</span></span>
+  </a>
+
+  <nav class="links" aria-label="Links">
+    <div class="socials">
+      <a class="soc" style="background:#D62976" href="https://www.instagram.com/definitelyginger_/" target="_blank" rel="noopener" aria-label="Instagram, @definitelyginger_" title="Instagram"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="11" height="11" rx="3.2"/><circle cx="8" cy="8" r="2.6"/><circle cx="11.4" cy="4.6" r=".5" fill="currentColor"/></svg></a>
+      <a class="soc" style="background:#E62117" href="https://www.youtube.com/@definitely.ginger" target="_blank" rel="noopener" aria-label="YouTube, @definitely.ginger" title="YouTube"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M5.5 3.5v9l7-4.5z"/></svg></a>
+      <a class="soc" style="background:#151515" href="https://www.tiktok.com/@definitelyginger_" target="_blank" rel="noopener" aria-label="TikTok, @definitelyginger_" title="TikTok"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M9 1.5h2.2c.2 1.6 1.2 2.7 2.8 2.9v2.2c-1.1 0-2-.3-2.8-.8v4.4A3.8 3.8 0 1 1 7.4 6.4v2.3a1.6 1.6 0 1 0 1.6 1.5z"/></svg></a>
+      <a class="name" href="https://www.instagram.com/definitelyginger_/" target="_blank" rel="noopener">@definitelyginger_</a>
+    </div>
+  </nav>
+
+  <p class="story">
+    <b>Mortgages by day</b> at <a class="tag t-pcs" href="https://propertyclinicsolutions.com/" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5 1 7.5h2V14h3.5v-4h3v4H13V7.5h2z"/></svg></span>Property Clinic</a>. The rest of the time I'm building <a class="tag t-kojo" href="https://madebykojo.com/" target="_blank" rel="noopener"><span class="ico">K</span>KOJO</a>, in front of the camera as a <a class="tag t-model" href="#photos"><span class="ico"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5.5 3 6.5 1.5h3L10.5 3H14v10H2V3zM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>model</a>, and writing <a class="tag t-essay" href="https://franklynginger.substack.com/" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M11.2 1.8 14.2 4.8 5.6 13.4 1.8 14.2 2.6 10.4z"/></svg></span>Thought Through</a> on Substack. <em>One</em> rule for all of it: show up properly and look after people.
+  </p>
+
+  <section class="stack-card" id="photos" aria-label="Photos">
+    <div class="stack" id="stack" role="button" tabindex="0" aria-label="Next photo">
+      <figure data-d="0" data-cap="<b>Up on a chair.</b> Big grin, plants approve"><img src="img/chair-smile.jpg" style="object-position:50% 40%" alt="Ginger smiling, standing on a wooden chair in a knit vest and beige trousers, beside a distressed wall and plants"></figure>
+      <figure data-d="1" data-cap="<b>Office hours.</b> Mortgages, mostly"><img src="img/sofa.jpg" alt="Ginger sitting on a sofa in a black quarter-zip and grey trousers"></figure>
+      <figure data-d="2" data-cap="<b>KOJO 001.</b> For the ones that always believe"><img src="img/kojo/dsc-0104.jpg" alt="KOJO campaign shot of two models in KOJO pieces"></figure>
+    </div>
+    <div class="stack-bar">
+      <span class="cap" id="cap" aria-live="polite"><b>Up on a chair.</b> Big grin, plants approve</span>
+      <button class="next" id="next" type="button">Next pic →</button>
+    </div>
+
+    <div class="list">
+      <div class="list-head">COME TO ME FOR</div>
+      <a class="row" href="https://madebykojo.com/" target="_blank" rel="noopener"><span class="ico" style="background:#151515;font-size:12px;font-weight:800">K</span><span class="row-text"><b>KOJO</b><span> _ the 001 tracksuit, out now</span></span><span class="arrow">↗</span></a>
+      <a class="row" href="#hi"><span class="ico" style="background:var(--tomato)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5.5 3 6.5 1.5h3L10.5 3H14v10H2V3zM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span><span class="row-text"><b>BOOKINGS</b><span> _ freelance, editorial &amp; commercial</span></span><span class="arrow">↓</span></a>
+    </div>
+  </section>
+
+  <section class="hi" id="hi">
+    <h2>Say <em>hi</em>, I don't bite.</h2>
+    <div class="contacts">
+      <div class="contact"><div><small>Modelling · freelance bookings</small><p id="c2">hello@franklynginger.com</p></div><button class="copy-btn" type="button" data-target="c2">Copy</button></div>
+      <div class="contact"><div><small>Substack</small><p><a href="https://franklynginger.substack.com/" target="_blank" rel="noopener">Thought Through</a></p></div><a class="copy-btn" href="https://franklynginger.substack.com/" target="_blank" rel="noopener" style="text-decoration:none">Read ↗</a></div>
+      <div class="contact contact-soc"><div><small>Socials</small><p><a href="https://www.instagram.com/definitelyginger_/" target="_blank" rel="noopener">@definitelyginger_</a></p></div><span class="socs">
+        <a class="soc" style="background:#D62976" href="https://www.instagram.com/definitelyginger_/" target="_blank" rel="noopener" aria-label="Instagram, @definitelyginger_" title="Instagram"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="11" height="11" rx="3.2"/><circle cx="8" cy="8" r="2.6"/><circle cx="11.4" cy="4.6" r=".5" fill="currentColor"/></svg></a>
+        <a class="soc" style="background:#E62117" href="https://www.youtube.com/@definitely.ginger" target="_blank" rel="noopener" aria-label="YouTube, @definitely.ginger" title="YouTube"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M5.5 3.5v9l7-4.5z"/></svg></a>
+        <a class="soc" style="background:#151515" href="https://www.tiktok.com/@definitelyginger_" target="_blank" rel="noopener" aria-label="TikTok, @definitelyginger_" title="TikTok"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M9 1.5h2.2c.2 1.6 1.2 2.7 2.8 2.9v2.2c-1.1 0-2-.3-2.8-.8v4.4A3.8 3.8 0 1 1 7.4 6.4v2.3a1.6 1.6 0 1 0 1.6 1.5z"/></svg></a>
+      </span></div>
+      <div class="contact contact-soc"><div><small>PCS · Property Clinic</small><p><a href="https://www.instagram.com/withpcs/" target="_blank" rel="noopener">@withpcs</a></p></div><span class="socs">
+        <a class="soc" style="background:#D62976" href="https://www.instagram.com/withpcs/" target="_blank" rel="noopener" aria-label="PCS on Instagram, @withpcs" title="Instagram"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="11" height="11" rx="3.2"/><circle cx="8" cy="8" r="2.6"/><circle cx="11.4" cy="4.6" r=".5" fill="currentColor"/></svg></a>
+        <a class="soc" style="background:#151515" href="https://www.tiktok.com/@withpcs_" target="_blank" rel="noopener" aria-label="PCS on TikTok, @withpcs_" title="TikTok"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M9 1.5h2.2c.2 1.6 1.2 2.7 2.8 2.9v2.2c-1.1 0-2-.3-2.8-.8v4.4A3.8 3.8 0 1 1 7.4 6.4v2.3a1.6 1.6 0 1 0 1.6 1.5z"/></svg></a>
+      </span></div>
+      <div class="contact contact-soc"><div><small>KOJO</small><p><a href="https://www.instagram.com/madeby.kojo/" target="_blank" rel="noopener">@madeby.kojo</a></p></div><span class="socs">
+        <a class="soc" style="background:#D62976" href="https://www.instagram.com/madeby.kojo/" target="_blank" rel="noopener" aria-label="KOJO on Instagram, @madeby.kojo" title="Instagram"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="11" height="11" rx="3.2"/><circle cx="8" cy="8" r="2.6"/><circle cx="11.4" cy="4.6" r=".5" fill="currentColor"/></svg></a>
+        <a class="soc" style="background:#151515" href="https://www.tiktok.com/@madeby.kojo" target="_blank" rel="noopener" aria-label="KOJO on TikTok, @madeby.kojo" title="TikTok"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M9 1.5h2.2c.2 1.6 1.2 2.7 2.8 2.9v2.2c-1.1 0-2-.3-2.8-.8v4.4A3.8 3.8 0 1 1 7.4 6.4v2.3a1.6 1.6 0 1 0 1.6 1.5z"/></svg></a>
+      </span></div>
+    </div>
+  </section>
+
+  <footer>© 2026 Ginger · London</footer>
+</main>
+
+<script>
+(function () {
+  /* Rotating job in the headline */
+  var jobs = ['make clothes', 'model', 'do mortgages'];
+  var rot = document.getElementById('rot'), j = 0;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still) {
+    setInterval(function () {
+      j = (j + 1) % jobs.length;
+      rot.textContent = jobs[j];
+      rot.style.animation = 'none'; void rot.offsetWidth; rot.style.animation = '';
+    }, 2200);
+  }
+
+  /* "Again" goes out on Substack on 14 January 2027 at 9am. From 9.05 it takes over the "Latest on Substack" box here. */
+  if (Date.now() >= Date.UTC(2027, 0, 14, 9, 5) && /5-things/.test(document.getElementById('essay').href)) {
+    document.getElementById('essay').href = 'https://franklynginger.substack.com/p/again';
+    document.getElementById('essay-t').textContent = 'Again';
+    document.getElementById('essay-s').textContent = 'On the things we keep meaning to get back to.';
+  }
+
+  /* Photo stack: flick the top photo to the back */
+  var stack = document.getElementById('stack');
+  var figs = Array.prototype.slice.call(stack.querySelectorAll('figure'));
+  var cap = document.getElementById('cap');
+  var busy = false;
+  function next() {
+    if (busy) return; busy = true;
+    var top = figs.filter(function (f) { return f.dataset.d === '0'; })[0];
+    top.classList.add('fling');
+    setTimeout(function () {
+      figs.forEach(function (f) { f.dataset.d = String((Number(f.dataset.d) + figs.length - 1) % figs.length); });
+      top.classList.remove('fling');
+      var nowTop = figs.filter(function (f) { return f.dataset.d === '0'; })[0];
+      cap.innerHTML = nowTop.dataset.cap;
+      busy = false;
+    }, still ? 0 : 300);
+  }
+  stack.addEventListener('click', next);
+  stack.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); next(); } });
+  document.getElementById('next').addEventListener('click', next);
+
+  /* Copy buttons */
+  document.querySelectorAll('button.copy-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = document.getElementById(b.dataset.target);
+      var reset = function () { setTimeout(function () { b.textContent = 'Copy'; }, 1600); };
+      var fallback = function () { var r = document.createRange(); r.selectNodeContents(t); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; reset(); };
+      try { navigator.clipboard.writeText(t.textContent.trim()).then(function () { b.textContent = 'Copied!'; reset(); }, fallback); } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
