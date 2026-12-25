@@ -1,0 +1,39 @@
+name: Publish site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check Substack for a new post
+        id: post
+        run: |
+          python3 tools/latest_post.py index.html
+          if git diff --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; else
+            git config user.name "site-updater"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "New Substack post" && git push
+            echo "changed=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Gather the page
+        if: github.event_name != 'schedule' || steps.post.outputs.changed == 'yes'
+        run: mkdir _site && cp -R index.html img _site/
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'schedule' || steps.post.outputs.changed == 'yes'
+      - id: deploy
+        if: github.event_name != 'schedule' || steps.post.outputs.changed == 'yes'
+        uses: actions/deploy-pages@v5
